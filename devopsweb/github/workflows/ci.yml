@@ -1,1 +1,33 @@
 
+
+name: Static Website CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Test Website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML File
+        run: test -f index.html
+
+      - name: Check CSS File
+        run: test -f style.css
+
+      - name: Check JavaScript File
+        run: test -f jav..js
+
+      - name: CI Success
+        run: echo "All website files are present. CI Passed!"
